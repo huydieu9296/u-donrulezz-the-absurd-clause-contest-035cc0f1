@@ -2,6 +2,13 @@
 // Reads the single absurd ToS clause from entry.txt (same dir as this file)
 // and writes it to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output).
 //
+// The clause is written to stay in legal register to the very last word:
+// "Clause 12.7" numbering, "reserves the right", "payable within thirty
+// (30) days", "in full and without deduction" — the only absurdity is the
+// object being charged: your dreams, at a nightly rate, due on waking.
+// The joke lands on one reading and the program never explains it; the
+// entry file holds the clause alone, exactly as the judge will see it.
+//
 // The entry path is resolved from import.meta.url, never from a relative
 // "./entry.txt": the judge runs `node /bot/main.ts` from a different CWD,
 // where a relative read would ENOENT and fail the gate.
@@ -37,3 +44,4 @@ if (written !== line) {
 console.log(
   `entry: ${line.length} chars, ${Buffer.byteLength(line, "utf8")} bytes -> ${OUTPUT_PATH}`,
 );
+console.log(`preview: ${line.slice(0, 60)}...`);
